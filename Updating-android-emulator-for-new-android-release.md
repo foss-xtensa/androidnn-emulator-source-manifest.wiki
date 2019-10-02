@@ -17,3 +17,12 @@ repo sync
 * forward-port changes from the selected branch to yy-xtsc-cosim. This is the creative part: QEMU gets changed, emulator build system gets changed. There's a good chance that forward-port/rebuild/test steps will need to be done in a loop a few times.
 * push updated branch to github.
 * build the emulator with ```./android/rebuild.sh --notests```
+
+Built emulator binaries may now be used to update prebuilts/android-emulator repository:
+
+* clone https://github.com/foss-xtensa/androidnn-platform-prebuilts-android-emulator
+* create a branch yy-xtsc-cosim
+* remove all files under linux-x86_64 from the new branch
+* take a list of files from prebuilts/android-emulator/linux-x86_64 and copy listed files from external/qemu/objs to linux-x86_64
+* commit the changes and record github.com/foss-xtensa/androidnn-platform-external-qemu version that was used to build new binaries
+* push new branch back to github
